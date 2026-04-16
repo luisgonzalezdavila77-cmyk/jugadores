@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⚽ Leyendas del Fútbol</title>
+    <link rel="stylesheet" href="lb.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- MENÚ DE NAVEGACIÓN -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">⚽ Leyendas</div>
+
+            <!-- Links del menú -->
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#messi" class="nav-link">🐐 Messi</a></li>
+                <li><a href="#ronaldo" class="nav-link">🔥 Ronaldo</a></li>
+                <li><a href="#neymar" class="nav-link">✨ Neymar</a></li>
+                <li><a href="#" class="nav-link nav-vote" onclick="openModal()">🗳️ Votar</a></li>
+            </ul>
+
+            <!-- Botón hamburguesa para celular -->
+            <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <h1>🏆 Leyendas del Fútbol</h1>
+
+    <!-- CARTAS DE JUGADORES -->
+    <section class="contenedor">
+
+        <!-- MESSI -->
+        <div class="card messi" id="messi">
+            <div class="carousel">
+                <div class="carousel-track" id="track-messi">
+                    <div class="carousel-slide">
+                        <img src="https://estaticos-futbol.unitel.bo/binrepository/929x579/-48c66/1024d427/none/419380222/FVXC/messi-llorando_101-9467457_20240715032120.jpg" alt="Messi 1">
+                    </div>
+                    <div class="carousel-slide">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/Lionel-Messi-Argentina-2022-FIFA-World-Cup_%28cropped%29.jpg/640px-Lionel-Messi-Argentina-2022-FIFA-World-Cup_%28cropped%29.jpg" alt="Messi 2">
+                    </div>
+                    <div class="carousel-slide">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Messi_vs_Nigeria_2018.jpg/640px-Messi_vs_Nigeria_2018.jpg" alt="Messi 3">
+                    </div>
+                </div>
+                <button class="carousel-btn prev" onclick="changeSlide('messi', -1)">&#8249;</button>
+                <button class="carousel-btn next" onclick="changeSlide('messi', 1)">&#8250;</button>
+                <div class="carousel-dots" id="dots-messi">
+                    <span class="dot active" onclick="goToSlide('messi', 0)"></span>
+                    <span class="dot" onclick="goToSlide('messi', 1)"></span>
+                    <span class="dot" onclick="goToSlide('messi', 2)"></span>
+                </div>
+            </div>
+
+            <div class="card-content">
+                <h3><i class="fas fa-star"></i> Lionel Messi</h3>
+                <p>el boludo argentino</p>
+                <div class="stats">
+                    <span>⚽ 8 Balones de Oro</span>
+                    <span>🏆 4 Champions</span>
+                </div>
+            </div>
+
+            <button class="btn vote-btn" onclick="vote('messi')">🗳️ Votar</button>
+
+            <div class="celebracion" id="gif-messi">
+                <img src="https://media1.tenor.com/m/Hq-Z2Y9U3ZAAAAAC/messi-crying-messi.gif" alt="Messi gif">
+                <p class="voted-label">¡Votado! ✅</p>
+            </div>
+
+            <div class="footer-info">
+                <p><i class="fas fa-trophy"></i> sobrevalorado</p>
+            </div>
+        </div>
+
+        <!-- RONALDO -->
+        <div class="card ronaldo" id="ronaldo">
+            <div class="carousel">
+                <div class="carousel-track" id="track-ronaldo">
+                    <div class="carousel-slide">
+                        <img src="https://www.teleantioquia.co/wp-content/uploads/2025/06/Cristiano-Ronaldo-campeon-con-Portugal.jpg" alt="Ronaldo 1">
+                    </div>
+                    <div class="carousel-slide">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Cristiano_Ronaldo_2018.jpg/640px-Cristiano_Ronaldo_2018.jpg" alt="Ronaldo 2">
+                    </div>
+                    <div class="carousel-slide">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Cristiano_Ronaldo_playing_for_Al_Nassr_FC_against_Persepolis%2C_September_2023_%28cropped%29.jpg/640px-Cristiano_Ronaldo_playing_for_Al_Nassr_FC_against_Persepolis%2C_September_2023_%28cropped%29.jpg" alt="Ronaldo 3">
+                    </div>
+                </div>
+                <button class="carousel-btn prev" onclick="changeSlide('ronaldo', -1)">&#8249;</button>
+                <button class="carousel-btn next" onclick="changeSlide('ronaldo', 1)">&#8250;</button>
+                <div class="carousel-dots" id="dots-ronaldo">
+                    <span class="dot active" onclick="goToSlide('ronaldo', 0)"></span>
+                    <span class="dot" onclick="goToSlide('ronaldo', 1)"></span>
+                    <span class="dot" onclick="goToSlide('ronaldo', 2)"></span>
+                </div>
+            </div>
+
+            <div class="card-content">
+                <h3><i class="fas fa-fire"></i> Cristiano Ronaldo</h3>
+                <p>💪 Máquina de Goles</p>
+                <div class="stats">
+                    <span>⚽ 5 Balones de Oro</span>
+                    <span>🏆 5 Champions</span>
+                </div>
+            </div>
+
+            <button class="btn vote-btn" onclick="vote('ronaldo')">🗳️ Votar</button>
+
+            <div class="celebracion" id="gif-ronaldo">
+                <img src="https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExcGt4OXB1aWx5ZDEwbmoyYXRtN2E4YjJtOHVxcHR0NThkbjl2N3U4OCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/zrmzxLMgKN8SQrkdLz/giphy.gif" alt="Ronaldo gif">
+                <p class="voted-label">¡Votado! ✅</p>
+            </div>
+
+            <div class="footer-info">
+                <p><i class="fas fa-crown"></i> el mejor de todos los tiempos</p>
+            </div>
+        </div>
+
+        <!-- NEYMAR -->
+        <div class="card neymar" id="neymar">
+            <div class="carousel">
+                <div class="carousel-track" id="track-neymar">
+                    <div class="carousel-slide">
+                        <img src="https://estaticos.elcolombiano.com/binrepository/848x565/12c0/780d565/none/11101/TPRQ/foto-neymar-jr-el-gran-ausente-en_47447896_20250320152203.jpg" alt="Neymar 1">
+                    </div>
+                    <div class="carousel-slide">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/bc/Neymar_-_2019_%28cropped%29.jpg/640px-Neymar_-_2019_%28cropped%29.jpg" alt="Neymar 2">
+                    </div>
+                    <div class="carousel-slide">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/37/Neymar_2014_FIFA_World_Cup.jpg/640px-Neymar_2014_FIFA_World_Cup.jpg" alt="Neymar 3">
+                    </div>
+                </div>
+                <button class="carousel-btn prev" onclick="changeSlide('neymar', -1)">&#8249;</button>
+                <button class="carousel-btn next" onclick="changeSlide('neymar', 1)">&#8250;</button>
+                <div class="carousel-dots" id="dots-neymar">
+                    <span class="dot active" onclick="goToSlide('neymar', 0)"></span>
+                    <span class="dot" onclick="goToSlide('neymar', 1)"></span>
+                    <span class="dot" onclick="goToSlide('neymar', 2)"></span>
+                </div>
+            </div>
+
+            <div class="card-content">
+                <h3><i class="fas fa-magic"></i> Neymar Jr</h3>
+                <p>✨ El Mago Brasileño</p>
+                <div class="stats">
+                    <span>⚽ 1 Champions</span>
+                    <span>🥇 1 Copa América</span>
+                </div>
+            </div>
+
+            <button class="btn vote-btn" onclick="vote('neymar')">🗳️ Votar</button>
+
+            <div class="celebracion" id="gif-neymar">
+                <img src="https://media1.tenor.com/m/4ox6iuD7SGIAAAAd/neymar-neymar-jr.gif" alt="Neymar gif">
+                <p class="voted-label">¡Votado! ✅</p>
+            </div>
+
+            <div class="footer-info">
+                <p><i class="fas fa-crown"></i> el principe que no quiso ser rey</p>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- MODAL DE RESULTADOS -->
+    <div id="voteModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>📊 Resultados de Votación</h2>
+                <span class="close" onclick="closeModal()">&times;</span>
+            </div>
+            <div class="vote-stats">
+                <div class="stats-bar">
+                    <span class="stat-label">Messi: <span id="messiVotes">0</span></span>
+                    <div class="bar messi-bar"><div class="fill"></div></div>
+                </div>
+                <div class="stats-bar">
+                    <span class="stat-label">Ronaldo: <span id="ronaldoVotes">0</span></span>
+                    <div class="bar ronaldo-bar"><div class="fill"></div></div>
+                </div>
+                <div class="stats-bar">
+                    <span class="stat-label">Neymar: <span id="neymarVotes">0</span></span>
+                    <div class="bar neymar-bar"><div class="fill"></div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p><i class="fas fa-copyright"></i> 2026 correo_cr7elcomandante@gmail.com | hecho por papi 💪 lgd</p>
+    </footer>
+
+    <script>
+        // ── CARRUSEL ──────────────────────────────────────────────
+        const current = { messi: 0, ronaldo: 0, neymar: 0 };
+
+        function updateCarousel(player) {
+            const slides = document.querySelectorAll(`#track-${player} .carousel-slide`);
+            const dots   = document.querySelectorAll(`#dots-${player} .dot`);
+            slides.forEach((s, i) => s.classList.toggle('active', i === current[player]));
+            dots.forEach((d, i)   => d.classList.toggle('active', i === current[player]));
+        }
+
+        function changeSlide(player, dir) {
+            const total = document.querySelectorAll(`#track-${player} .carousel-slide`).length;
+            current[player] = (current[player] + dir + total) % total;
+            updateCarousel(player);
+        }
+
+        function goToSlide(player, index) {
+            current[player] = index;
+            updateCarousel(player);
+        }
+
+        // Inicializa los carruseles
+        ['messi', 'ronaldo', 'neymar'].forEach(p => updateCarousel(p));
+
+        // ── VOTACIÓN ──────────────────────────────────────────────
+        let votes = JSON.parse(localStorage.getItem('footballVotes')) || { messi: 0, ronaldo: 0, neymar: 0 };
+
+        function updateStats() {
+            document.getElementById('messiVotes').textContent   = votes.messi;
+            document.getElementById('ronaldoVotes').textContent = votes.ronaldo;
+            document.getElementById('neymarVotes').textContent  = votes.neymar;
+            const total = votes.messi + votes.ronaldo + votes.neymar;
+            if (total > 0) {
+                document.querySelector('.messi-bar .fill').style.width   = (votes.messi   / total * 100) + '%';
+                document.querySelector('.ronaldo-bar .fill').style.width = (votes.ronaldo / total * 100) + '%';
+                document.querySelector('.neymar-bar .fill').style.width  = (votes.neymar  / total * 100) + '%';
+            }
+        }
+
+        function vote(player) {
+            votes[player]++;
+            localStorage.setItem('footballVotes', JSON.stringify(votes));
+            updateStats();
+
+            const gif = document.getElementById('gif-' + player);
+            gif.classList.add('show');
+
+            setTimeout(() => {
+                gif.classList.remove('show');
+                openModal();
+            }, 2500);
+        }
+
+        function openModal() {
+            document.getElementById('voteModal').style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('voteModal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        window.addEventListener('click', e => {
+            if (e.target === document.getElementById('voteModal')) closeModal();
+        });
+
+        // ── MENÚ HAMBURGUESA ──────────────────────────────────────
+        function toggleMenu() {
+            document.getElementById('navMenu').classList.toggle('open');
+            document.getElementById('hamburger').classList.toggle('active');
+        }
+
+        // Cierra el menú al hacer clic en un link
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('navMenu').classList.remove('open');
+                document.getElementById('hamburger').classList.remove('active');
+            });
+        });
+
+        updateStats();
+    </script>
+</body>
+</html>
